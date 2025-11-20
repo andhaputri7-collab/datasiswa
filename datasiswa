@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Siswa</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .form-container {
+            background: white;
+            padding: 20px;
+            width: 350px;
+            margin: 0 auto 20px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #888;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #4287f5;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #336ac0;
+        }
+
+        table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+
+        th {
+            background: #4287f5;
+            color: white;
+        }
+
+        .delete-btn {
+            background: red;
+            padding: 6px 10px;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            background: darkred;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Data Siswa</h1>
+
+    <div class="form-container">
+        <h3>Tambahkan Data</h3>
+        <input type="text" id="nama" placeholder="Nama Siswa">
+        <input type="text" id="kelas" placeholder="Kelas">
+        <input type="text" id="nis" placeholder="NIS">
+
+        <button onclick="tambahSiswa()">Tambah</button>
+    </div>
+
+    <table id="tabelSiswa">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Nama</th>
+                <th>Kelas</th>
+                <th>NIS</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Data siswa akan muncul disini -->
+        </tbody>
+    </table>
+
+    <script>
+        let dataSiswa = [];
+
+        function tampilkanData() {
+            const tabel = document.querySelector("#tabelSiswa tbody");
+            tabel.innerHTML = "";
+
+            dataSiswa.forEach((siswa, index) => {
+                let row = `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td>${siswa.nama}</td>
+                        <td>${siswa.kelas}</td>
+                        <td>${siswa.nis}</td>
+                        <td><button class="delete-btn" onclick="hapusSiswa(${index})">Hapus</button></td>
+                    </tr>
+                `;
+                tabel.innerHTML += row;
+            });
+        }
+
+        function tambahSiswa() {
+            const nama = document.getElementById("nama").value;
+            const kelas = document.getElementById("kelas").value;
+            const nis = document.getElementById("nis").value;
+
+            if (nama === "" || kelas === "" || nis === "") {
+                alert("Harap isi semua data!");
+                return;
+            }
+
+            dataSiswa.push({ nama, kelas, nis });
+
+            document.getElementById("nama").value = "";
+            document.getElementById("kelas").value = "";
+            document.getElementById("nis").value = "";
+
+            tampilkanData();
+        }
+
+        function hapusSiswa(index) {
+            dataSiswa.splice(index, 1);
+            tampilkanData();
+        }
+    </script>
+
+</body>
+</html>
